@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icons";
 import { PecaAcoes } from "@/components/PecaAcoes";
 import { PecaCard } from "@/components/PecaCard";
-import { GaleriaPeca } from "@/components/GaleriaPeca";
 import { colecaoPorId, formatarPreco, loja } from "@/lib/loja";
-import { carregarAjustes } from "@/lib/ajustes";
 import { faixaTamanho, nomeTipo, pecaPorId, pecas } from "@/lib/pecas";
 
 export function generateStaticParams() {
@@ -15,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const peca = pecaPorId(id, await carregarAjustes());
+  const peca = pecaPorId(id);
   if (!peca) return {};
   return {
     title: `${peca.nome} · ${peca.subtitulo}`,
@@ -26,11 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function PecaPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const ajustes = await carregarAjustes();
-  const peca = pecaPorId(id, ajustes);
+  const peca = pecaPorId(id);
   if (!peca) notFound();
   const colecao = colecaoPorId(peca.colecao);
-  const relacionadas = pecas.filter((p) => p.universo === peca.universo && p.id !== peca.id).slice(0, 4).map((p) => pecaPorId(p.id, ajustes)!);
+  const relacionadas = pecas.filter((p) => p.universo === peca.universo && p.id !== peca.id).slice(0, 4);
 
   return (
     <>
@@ -45,7 +42,8 @@ export default async function PecaPage({ params }: { params: Promise<{ id: strin
 
         <div className="bl-product__grid">
           <div className="bl-product__media">
-            <GaleriaPeca imagens={peca.galeria} alt={`${peca.nome} · ${peca.subtitulo}`} />
+            <img src={peca.foto} alt={`${peca.nome} · ${peca.subtitulo}`} width={640} height={800} fetchPriority="high" />
+            <p className="bl-product__note">Imagem ilustrativa do modelo.</p>
           </div>
 
           <div className="bl-product__info">

@@ -7,12 +7,10 @@ import "@fontsource/manrope/800.css";
 import "@fontsource/playfair-display/600-italic.css";
 import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
-import { AjustesProvider } from "@/components/Ajustes";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icons";
 import { ListaProvider } from "@/components/Lista";
 import { ScrollEffects } from "@/components/ScrollEffects";
-import { carregarAjustes } from "@/lib/ajustes";
 import { colecoes, loja, whatsappLink } from "@/lib/loja";
 import "./globals.css";
 
@@ -31,13 +29,11 @@ export const viewport: Viewport = {
   themeColor: "#0c0b10",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const ajustes = await carregarAjustes();
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ano = new Date().getFullYear();
   return (
     <html lang="pt-BR">
       <body>
-        <AjustesProvider ajustes={ajustes}>
         <ListaProvider>
           <a className="bl-skip" href="#conteudo">
             Pular para o conteúdo
@@ -104,7 +100,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </a>
           <ScrollEffects />
         </ListaProvider>
-        </AjustesProvider>
       </body>
     </html>
   );

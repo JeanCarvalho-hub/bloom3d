@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { formatarPreco, loja, whatsappLink } from "@/lib/loja";
 import { pecaPorId } from "@/lib/pecas";
-import { useAjustes } from "./Ajustes";
 import { Icon } from "./Icons";
 
 export type ItemLista = { id: string; cm: number };
@@ -94,10 +93,9 @@ export function BotaoLista() {
 
 function ListaDrawer() {
   const { itens, remover, aberta, setAberta } = useLista();
-  const ajustes = useAjustes();
   const linhas = itens
     .map((item) => {
-      const peca = pecaPorId(item.id, ajustes);
+      const peca = pecaPorId(item.id);
       const tamanho = peca?.tamanhos.find((t) => t.cm === item.cm);
       return peca && tamanho ? { item, peca, preco: tamanho.preco } : null;
     })

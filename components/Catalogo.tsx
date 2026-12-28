@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { colecoes, whatsappLink } from "@/lib/loja";
-import { aplicarAjuste, faixasPreco, normalizar, pecas, tamanhosDisponiveis, tipos, type Ajustes, type Peca, type Tipo } from "@/lib/pecas";
-import { useAjustes } from "./Ajustes";
+import { faixasPreco, normalizar, pecas, tamanhosDisponiveis, tipos, type Peca, type Tipo } from "@/lib/pecas";
 import { Icon } from "./Icons";
 import { PecaCard } from "./PecaCard";
 
@@ -13,11 +12,10 @@ const POR_PAGINA = 24;
 
 const indice = pecas.map((p) => ({ peca: p, palavras: normalizar(`${p.nome} ${p.subtitulo} ${p.universo} ${p.codigo} ${p.codigo.replace("-", "")}`).split(/[^a-z0-9]+/).filter(Boolean) }));
 
-function filtrar(ajustes: Ajustes, q: string, colecao: string, universosSel: string[], tiposSel: Tipo[], tamanho: number | null, faixa: string, ordem: Ordem) {
+function filtrar(q: string, colecao: string, universosSel: string[], tiposSel: Tipo[], tamanho: number | null, faixa: string, ordem: Ordem) {
   const termos = normalizar(q).split(/[^a-z0-9]+/).filter(Boolean);
   const f = faixasPreco.find((x) => x.id === faixa);
   let lista: Peca[] = indice
-    .map(({ peca, palavras }) => ({ peca: aplicarAjuste(peca, ajustes[peca.id]), palavras }))
     .filter(({ peca, palavras }) => {
       if (termos.length && !termos.every((t) => palavras.some((w) => w.startsWith(t)))) return false;
       if (colecao && peca.colecao !== colecao) return false;
@@ -35,7 +33,6 @@ function filtrar(ajustes: Ajustes, q: string, colecao: string, universosSel: str
 }
 
 export function Catalogo() {
-  const ajustes = useAjustes();
   const [q, setQ] = useState("");
   const [colecao, setColecao] = useState("");
   const [universosSel, setUniversosSel] = useState<string[]>([]);
@@ -83,7 +80,7 @@ export function Catalogo() {
     return () => document.body.classList.remove("is-locked");
   }, [filtrosAbertos]);
 
-  const resultado = filtrar(ajustes, q, colecao, universosSel, tiposSel, tamanho, faixa, ordem);
+  const resultado = filtrar(q, colecao, universosSel, tiposSel, tamanho, faixa, ordem);
   const universosDaColecao = Array.from(
     new Set(pecas.filter((p) => !colecao || p.colecao === colecao).map((p) => p.universo))
   ).sort((a, b) => a.localeCompare(b, "pt-BR"));

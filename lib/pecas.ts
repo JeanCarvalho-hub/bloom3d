@@ -13,13 +13,7 @@ export type Peca = {
   tamanhos: { cm: number; preco: number }[];
   aPartirDe: number;
   foto: string;
-  fotoReal: boolean;
-  galeria: { src: string; real: boolean }[];
 };
-
-export type Ajuste = { tamanhos?: { cm: number; preco: number }[] | null; fotos?: string[] | null };
-
-export type Ajustes = Record<string, Ajuste>;
 
 type Bruto = { id: string; c: string; n: string; s: string; f: string; k: string; t: string; p: number[][] };
 
@@ -36,31 +30,10 @@ export const pecas: Peca[] = (dados as Bruto[]).map((b) => {
     tamanhos,
     aPartirDe: Math.min(...tamanhos.map((t) => t.preco)),
     foto: `/pecas/${b.id}.webp`,
-    fotoReal: false,
-    galeria: [{ src: `/pecas/${b.id}.webp`, real: false }],
   };
 });
 
 const porId = new Map(pecas.map((p) => [p.id, p]));
-
-export function aplicarAjuste(peca: Peca, ajuste?: Ajuste): Peca {
-  if (!ajuste) return peca;
-  const precos = new Map((ajuste.tamanhos ?? []).map((t) => [t.cm, t.preco]));
-  const reais = (ajuste.fotos ?? []).filter(Boolean);
-  const tamanhos = peca.tamanhos.map((t) => ({ cm: t.cm, preco: precos.get(t.cm) ?? t.preco }));
-  return {
-    ...peca,
-    tamanhos,
-    aPartirDe: Math.min(...tamanhos.map((t) => t.preco)),
-    foto: reais[0] ?? peca.foto,
-    fotoReal: reais.length > 0,
-    galeria: [...reais.map((src) => ({ src, real: true })), ...peca.galeria],
-  };
-}
-
-export function comAjustes(lista: Peca[], ajustes: Ajustes) {
-  return lista.map((p) => aplicarAjuste(p, ajustes[p.id]));
-}
 
 export const tipos: { id: Tipo; nome: string }[] = [
   { id: "figure", nome: "Figures" },
@@ -79,9 +52,8 @@ export const faixasPreco = [
   { id: "800-mais", nome: "Acima de R$ 800", min: 800, max: Infinity },
 ];
 
-export function pecaPorId(id: string, ajustes?: Ajustes) {
-  const peca = porId.get(id);
-  return peca && ajustes ? aplicarAjuste(peca, ajustes[id]) : peca;
+export function pecaPorId(id: string) {
+  return porId.get(id);
 }
 
 export function normalizar(texto: string) {

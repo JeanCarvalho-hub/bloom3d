@@ -4,16 +4,14 @@ import { HeroVitrine, type Slide } from "@/components/HeroVitrine";
 import { Icon } from "@/components/Icons";
 import { PecaCard } from "@/components/PecaCard";
 import { colecoes, etapasFabricacao, fotosReais, loja, vitrine, whatsappLink } from "@/lib/loja";
-import { carregarAjustes } from "@/lib/ajustes";
 import { pecaPorId, pecas, tamanhosDisponiveis, universos, type Peca } from "@/lib/pecas";
 
 const destaquesIds = ["db-081", "nar-013", "op-050", "mar-021", "gow-001", "dc-031", "ds-016", "re-028"];
 
-export default async function Home() {
-  const ajustes = await carregarAjustes();
-  const destaques = destaquesIds.map((id) => pecaPorId(id, ajustes)).filter((p): p is Peca => Boolean(p));
+export default function Home() {
+  const destaques = destaquesIds.map((id) => pecaPorId(id)).filter((p): p is Peca => Boolean(p));
   const card = (id: string) => {
-    const p = pecaPorId(id, ajustes)!;
+    const p = pecaPorId(id)!;
     return { id: p.id, nome: p.nome, universo: p.universo, foto: p.foto, aPartirDe: p.aPartirDe };
   };
   const slides: Slide[] = vitrine.map((v) => ({

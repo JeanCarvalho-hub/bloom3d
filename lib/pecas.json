@@ -1100,7 +1100,7 @@
   {"id": "rmb-003", "c": "RMB-003", "n": "JOHN RAMBO", "s": "Metralhadora M60 · base de pedra", "f": "Rambo", "k": "filmes-series", "t": "figure", "p": [[20, 345], [25, 465], [30, 600]]},
   {"id": "rc-001", "c": "RC-001", "n": "ROBOCOP", "s": "Base com vítima", "f": "RoboCop", "k": "filmes-series", "t": "figure", "p": [[20, 345], [25, 465], [30, 605]]},
   {"id": "rc-002", "c": "RC-002", "n": "ROBOCOP", "s": "Busto · escala 1/6", "f": "RoboCop", "k": "filmes-series", "t": "busto", "p": [[15, 180], [20, 250], [25, 345], [30, 450]]},
-  {"id": "rc-003", "c": "RC-003", "n": "ROBOCOP", "s": "Busto com pistola · escala 1/6", "f": "RoboCop", "k": "filmes-series", "t": "busto", "p": [[15, 175], [20, 245], [25, 340], [30, 440]]},
+  {"id": "rc-003", "c": "RC-003", "n": "ROBOCOP", "s": "Busto com pistola · escala 1/6", "f": "RoboCop", "k": "filmes-series", "t": "busto", "p": [[15, 200], [20, 280], [25, 365], [30, 500]]},
   {"id": "rc-004", "c": "RC-004", "n": "ROBOCOP", "s": "Pistola · base hexagonal", "f": "RoboCop", "k": "filmes-series", "t": "figure", "p": [[20, 290], [25, 395], [30, 510]]},
   {"id": "rc-005", "c": "RC-005", "n": "ROBOCOP", "s": "Pistola erguida · base simples", "f": "RoboCop", "k": "filmes-series", "t": "figure", "p": [[15, 195], [20, 270], [25, 370], [30, 475]]},
   {"id": "rky-001", "c": "RKY-001", "n": "ROCKY BALBOA", "s": "Luvas no ombro · base com nome", "f": "Rocky", "k": "filmes-series", "t": "figure", "p": [[20, 330], [25, 450], [30, 585]]},

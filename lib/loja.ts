@@ -125,7 +125,7 @@ export const colecoes: Colecao[] = [
     id: "filmes-series",
     titulo: "Filmes e Séries",
     curto: "Filmes e Séries",
-    descricao: "Indiana Jones, Star Wars, Transformers, RoboCop, Rambo, Power Rangers, He-Man e outros clássicos do cinema e da TV.",
+    descricao: "Disney, Looney Tunes, Scooby-Doo, Indiana Jones, Star Wars, The Boys, terror e outros clássicos do cinema, da TV e dos desenhos.",
     imagem: "/colecoes/filmes-series.webp",
     palavra: "Cinema",
     figura: "Indiana Jones",

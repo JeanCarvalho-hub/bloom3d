@@ -121,6 +121,15 @@ export const colecoes: Colecao[] = [
     palavra: "Animes",
     figura: "Kurapika",
   },
+  {
+    id: "filmes-series",
+    titulo: "Filmes e Séries",
+    curto: "Filmes e Séries",
+    descricao: "Indiana Jones, Star Wars, Transformers, RoboCop, Rambo, Power Rangers, He-Man e outros clássicos do cinema e da TV.",
+    imagem: "/colecoes/filmes-series.webp",
+    palavra: "Cinema",
+    figura: "Indiana Jones",
+  },
 ];
 
 export function colecaoPorId(id: string) {

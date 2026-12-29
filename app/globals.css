@@ -977,6 +977,24 @@ select:focus-visible {
   left: 66%;
   width: 46%;
 }
+.bl-col:nth-child(7) {
+  grid-column: span 3;
+}
+.bl-col:nth-child(7) .bl-col__media img {
+  left: 72%;
+  max-width: 40%;
+}
+.bl-col:nth-child(7) .bl-col__word {
+  left: 5%;
+  top: auto;
+  bottom: 12%;
+  translate: 0 0;
+  font-size: clamp(3.4rem, 9vw, 9rem);
+}
+.bl-col:nth-child(7) .bl-col__glow {
+  left: 72%;
+  width: 34%;
+}
 .bl-col:hover .bl-col__media img {
   transform: translateY(-6px) scale(1.04);
 }
@@ -2475,6 +2493,9 @@ a.bl-contact__card:hover > .bl-icon {
   }
   .bl-col:nth-child(n) {
     grid-column: auto;
+  }
+  .bl-col:nth-child(7) {
+    grid-column: span 2;
   }
   .bl-col:nth-child(n) .bl-col__media img {
     left: 50%;
